@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 2rem 1rem;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #38bdf8;
+    margin-bottom: 0.4rem;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #f8fafc;
+}
+
+.grid-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.input-group input, .input-group select {
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 0.95rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.btn {
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.primary {
+    background: #0284c7;
+    color: #fff;
+}
+
+.btn.secondary {
+    background: #10b981;
+    color: #fff;
+}
+
+.btn.secondary.active {
+    background: #ef4444;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 1px solid #64748b;
+    color: #e2e8f0;
+}
+
+.btn.small {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.gate {
+    flex: 1;
+    min-width: 130px;
+    background: #0f172a;
+    border: 2px solid #475569;
+    border-radius: 8px;
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+.gate .step-num {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.gate h3 {
+    font-size: 0.95rem;
+    margin: 0.2rem 0;
+}
+
+.gate .rule {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 0.6rem;
+}
+
+.gate .status {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.gate.checking {
+    border-color: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+}
+
+.gate.checking .status {
+    background: #f59e0b;
+    color: #0f172a;
+}
+
+.gate.passed {
+    border-color: #10b981;
+}
+
+.gate.passed .status {
+    background: #10b981;
+    color: #0f172a;
+}
+
+.gate.failed {
+    border-color: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+.gate.failed .status {
+    background: #ef4444;
+    color: #fff;
+}
+
+.arrow {
+    color: #64748b;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.result-banner {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border-left: 5px solid #38bdf8;
+}
+
+.result-banner.success {
+    border-left-color: #10b981;
+    color: #34d399;
+}
+
+.result-banner.error {
+    border-left-color: #ef4444;
+    color: #f87171;
+}
+
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+#logList {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.85rem;
+    background: #0f172a;
+    padding: 0.8rem;
+    border-radius: 6px;
+}
+
+#logList li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #1e293b;
+}
+
+#logList li.log-pass {
+    color: #34d399;
+}
+
+#logList li.log-fail {
+    color: #f87171;
+}

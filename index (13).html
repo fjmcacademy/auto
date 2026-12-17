@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Condition AutoSystem Pipeline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>6-Stage Algorithmic AutoSystem</h1>
+            <p>Automated Gatekeeper Pipeline: Every condition must pass sequentially before action execution.</p>
+        </header>
+
+        <section class="control-panel">
+            <h2>Input Parameters (Simulated Sensor / API Data)</h2>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label for="c1_auth">1. Valid API Token / Auth Key:</label>
+                    <select id="c1_auth">
+                        <option value="true" selected>Valid (Verified)</option>
+                        <option value="false">Invalid / Expired</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="c2_integrity">2. Data Integrity Score (Min 80%):</label>
+                    <input type="number" id="c2_integrity" value="92" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="c3_threshold">3. Metric Value (Range: 20 - 80):</label>
+                    <input type="number" id="c3_threshold" value="55" min="0" max="150">
+                </div>
+                <div class="input-group">
+                    <label for="c4_risk">4. Anomaly / Risk Score (Max 30):</label>
+                    <input type="number" id="c4_risk" value="12" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="c5_quota">5. System Resource Load (Max 85%):</label>
+                    <input type="number" id="c5_quota" value="40" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="c6_approval">6. Policy Compliance Check:</label>
+                    <select id="c6_approval">
+                        <option value="true" selected>Compliant</option>
+                        <option value="false">Non-Compliant</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="runOnceBtn" class="btn primary">Run Single Cycle</button>
+                <button id="toggleAutoBtn" class="btn secondary">Start Auto-Loop (Every 3s)</button>
+                <button id="randomizeBtn" class="btn outline">Randomize Inputs</button>
+            </div>
+        </section>
+
+        <section class="pipeline-section">
+            <h2>Algorithmic Gate Execution Flow</h2>
+            <div class="pipeline" id="pipelineContainer">
+                <div class="gate" id="gate-1">
+                    <span class="step-num">Gate 1</span>
+                    <h3>Authentication</h3>
+                    <p class="rule">Token == Valid</p>
+                    <span class="status">IDLE</span>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div class="gate" id="gate-2">
+                    <span class="step-num">Gate 2</span>
+                    <h3>Data Integrity</h3>
+                    <p class="rule">Score &ge; 80%</p>
+                    <span class="status">IDLE</span>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div class="gate" id="gate-3">
+                    <span class="step-num">Gate 3</span>
+                    <h3>Threshold Range</h3>
+                    <p class="rule">20 &le; Val &le; 80</p>
+                    <span class="status">IDLE</span>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div class="gate" id="gate-4">
+                    <span class="step-num">Gate 4</span>
+                    <h3>Risk Algorithm</h3>
+                    <p class="rule">Risk &le; 30</p>
+                    <span class="status">IDLE</span>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div class="gate" id="gate-5">
+                    <span class="step-num">Gate 5</span>
+                    <h3>Resource Load</h3>
+                    <p class="rule">Load &le; 85%</p>
+                    <span class="status">IDLE</span>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div class="gate" id="gate-6">
+                    <span class="step-num">Gate 6</span>
+                    <h3>Policy Check</h3>
+                    <p class="rule">Compliant == True</p>
+                    <span class="status">IDLE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-banner" id="finalOutcome">
+            System Ready. Click "Run Single Cycle" or "Start Auto-Loop".
+        </section>
+
+        <section class="logs-section">
+            <div class="logs-header">
+                <h2>Execution Audit Logs</h2>
+                <button id="clearLogsBtn" class="btn small">Clear Logs</button>
+            </div>
+            <ul id="logList"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
